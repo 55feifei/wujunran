@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="伍军然个人主页 - 华中科技大学电子信息工程2023级本科生。加权成绩89.43，专业排名18/154。项目经历涵盖智能工业检测系统、家庭机器人可信性评测基准、分布式联邦学习系统。">
+<meta name="description" content="伍军然个人主页 - 华中科技大学电子信息工程2023级本科生。加权成绩89.43，专业排名18/154。项目经历涵盖基于SC171的多角色语音Agent桌宠（自主训练三角色TTS模型）、智能工业检测系统、家庭机器人可信性评测基准、分布式联邦学习系统。">
 <meta name="keywords" content="伍军然,华中科技大学,电子信息工程,个人主页,机器学习,FPGA,联邦学习">
 <meta name="author" content="伍军然">
 <meta property="og:title" content="伍军然 · 个人主页">
@@ -500,7 +500,7 @@
     <p class="hero-subtitle">华中科技大学 · 电子信息工程 · 2023 级本科生</p>
     <p class="hero-summary">
       加权成绩 89.43，专业排名 18 / 154（前 11.7%）。具备良好的英语能力（CET-4 536 分，CET-6 573 分），
-      通过计算机等级考试四级（优秀）。研究兴趣集中于机器学习、图像处理与分布式系统。
+      通过计算机等级考试四级（优秀）。研究兴趣集中于机器学习、图像处理、边缘智能与多说话人语音合成。
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#projects">查看项目经历</a>
@@ -589,6 +589,9 @@
           <span class="chip">EB-Habitat</span>
           <span class="chip">ResNet</span>
           <span class="chip">MNIST / CIFAR-10</span>
+          <span class="chip">多说话人 TTS</span>
+          <span class="chip">MeloTTS</span>
+          <span class="chip">边缘智能（SC171 / QCS6490）</span>
         </div>
       </div>
     </div>
@@ -603,6 +606,29 @@
     </div>
 
     <div class="timeline">
+      <article class="project reveal">
+        <div class="timeline-dot"></div>
+        <div class="card project-card">
+          <div class="project-top">
+            <h3>基于 SC171 的多角色语音 Agent 桌宠</h3>
+            <span class="award-tag">全国大学生物联网设计竞赛</span>
+            <span class="project-date">2026.07</span>
+          </div>
+          <p class="project-intro">
+            基于广和通 SC171（QCS6490）边缘计算平台，构建了一套具备多角色认知、持续记忆与主动服务能力的语音 Agent 桌宠系统，打通“唤醒—决策—执行—记忆—主动服务”全链路闭环。其中，三位游戏角色共享一套<strong>基于 MeloTTS 架构自主训练的多说话人 TTS 模型</strong>，通过固定说话人嵌入向量（speaker embedding）实现角色声纹区分；系统端到端语音交互延迟实测约 1.5–2 秒。
+          </p>
+          <div class="project-body">
+            <h4>负责内容</h4>
+            <ul>
+              <li><strong>自主训练三角色 TTS 模型：</strong>基于 MeloTTS 架构训练多说话人语音合成模型，实现胡桃、派蒙、芙宁娜三位游戏角色的音色合成；通过固定说话人嵌入向量（speaker embedding）区分角色声纹，保证同一角色跨句、跨会话音色稳定可复现。</li>
+              <li>构建多 TTS 后端路由与流式合成机制：默认助手采用 FiboTTS 本地音色，三位游戏角色采用自主训练的 MeloTTS 模型；支持角色切换时异步预热目标音色、流式分句合成与边生成边播放，异常时自动降级至备用合成通道。</li>
+              <li>实现语音状态事件驱动的情感化表情渲染引擎，驱动呼吸节律、眨眼动作及说话口型随语音合成状态实时同步；完成 5 英寸显示屏卡片式交互界面。</li>
+              <li>参与端到端全链路实测：四角色平均首字时延低于 2.0 秒，验证了多后端音色路由与流式分句策略在端侧算力约束下的有效性。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
       <article class="project reveal">
         <div class="timeline-dot"></div>
         <div class="card project-card">
